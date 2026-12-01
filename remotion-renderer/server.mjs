@@ -42,12 +42,13 @@ app.post("/render", async (req, res) => {
   try {
     await fs.mkdir(path.join(dir,"src"), {recursive:true});
     const entry = `import React from "react";
-import {Composition, registerRoot} from "remotion";
+import {Composition, registerRoot, useCurrentFrame} from "remotion";
 const scenes = ${JSON.stringify(scenes)};
+const title = ${JSON.stringify(title)};
 const duration = ${duration} * 30;
 const colors = ["#7c3aed","#06b6d4","#f97316","#22c55e"];
 const Video = () => {
- const frame = require("remotion").useCurrentFrame();
+ const frame = useCurrentFrame();
  const sceneIndex = Math.min(scenes.length-1, Math.floor(frame / (duration/scenes.length)));
  const local = (frame - sceneIndex*(duration/scenes.length)) / (duration/scenes.length);
  const scene = scenes[sceneIndex] || {};
