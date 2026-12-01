@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: vortex-remotion-renderer
+    runtime: node
+    plan: free
+    rootDir: remotion-renderer
+    buildCommand: npm install && npx remotion browser ensure
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: RENDER_API_KEY
+        sync: false
